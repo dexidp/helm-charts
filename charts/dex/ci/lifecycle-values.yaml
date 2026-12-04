@@ -1,0 +1,14 @@
+config:
+  issuer: https://my-issuer.com
+
+  storage:
+    type: memory
+
+  enablePasswordDB: true
+
+terminationGracePeriodSeconds: 45
+
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 15
