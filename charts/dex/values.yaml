@@ -144,6 +144,10 @@ priorityClassName: ""
 podSecurityContext: {}
   # fsGroup: 2000
 
+# -- (int) Duration in seconds the pod needs to terminate gracefully, including the time spent in a `preStop` hook.
+# See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle) for details.
+terminationGracePeriodSeconds:
+
 # -- Define the [count of deployment revisions](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#clean-up-policy) to be kept.
 # May be set to 0 in case of GitOps deployment approach.
 revisionHistoryLimit: 10
@@ -329,6 +333,16 @@ resources: {}
   # requests:
   #   cpu: 100m
   #   memory: 128Mi
+
+# -- Container [lifecycle hooks](https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/).
+# See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle-1) for details.
+lifecycle: {}
+  # Dex stops accepting connections as soon as it receives SIGTERM.
+  # Behind a load balancer that routes to pod IPs, a short preStop sleep lets the
+  # pod be deregistered before that happens:
+  # preStop:
+  #   sleep:
+  #     seconds: 15
 
 # -- Autoscaling configuration (see [values.yaml](values.yaml) for details).
 # @default -- Disabled by default.
