@@ -26,12 +26,14 @@ spec:
       {{- include "dex.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      {{- if or .Values.podAnnotations .Values.configSecret.create }}
       annotations:
       {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
       {{- end }}
       {{ if .Values.configSecret.create }}
         checksum/config: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+      {{- end }}
       {{- end }}
       labels:
         {{- include "dex.selectorLabels" . | nindent 8 }}
