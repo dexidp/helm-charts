@@ -226,6 +226,9 @@ httpRoute:
   # See the [Gateway API documentation](https://gateway-api.sigs.k8s.io/) for details.
   enabled: false
 
+  # -- Labels to be added to the HTTPRoute.
+  labels: {}
+
   # -- Annotations to be added to the HTTPRoute.
   annotations: {}
 
