@@ -1,0 +1,29 @@
+config:
+  issuer: https://my-issuer.com
+
+  storage:
+    type: memory
+
+  enablePasswordDB: true
+
+grpc:
+  enabled: true
+
+networkPolicy:
+  enabled: true
+  ingressRules:
+    - ports:
+        - port: http
+        - port: telemetry
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: grpc-client
+      ports:
+        - port: grpc
+  egressRules:
+    - ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP

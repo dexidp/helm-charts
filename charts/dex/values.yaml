@@ -363,6 +363,22 @@ strategy: {}
 networkPolicy:
   # -- Create [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
   enabled: false
+  # -- A list of network policy ingress rules. Replaces the default rule, which allows any source to reach the Dex ports.
+  ingressRules: []
+  # Example to allow only the ingress controller to reach the http port and the telemetry port for monitoring
+  # - from:
+  #     - namespaceSelector:
+  #         matchLabels:
+  #           kubernetes.io/metadata.name: ingress-nginx
+  #   ports:
+  #     - port: http
+  # - from:
+  #     - namespaceSelector:
+  #         matchLabels:
+  #           kubernetes.io/metadata.name: monitoring
+  #   ports:
+  #     - port: telemetry
+
   # -- A list of network policy egress rules
   egressRules: []
   # Allow DNS egress traffic

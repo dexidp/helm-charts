@@ -1,6 +1,6 @@
 # dex
 
-![version: 0.26.0](https://img.shields.io/badge/version-0.26.0-informational?style=flat-square) ![type: application](https://img.shields.io/badge/type-application-informational?style=flat-square) ![app version: 2.46.0](https://img.shields.io/badge/app%20version-2.46.0-informational?style=flat-square) ![kube version: >=1.20.0-0](https://img.shields.io/badge/kube%20version->=1.20.0--0-informational?style=flat-square) [![artifact hub](https://img.shields.io/badge/artifact%20hub-dex-informational?style=flat-square)](https://artifacthub.io/packages/helm/dex/dex)
+![version: 0.26.1](https://img.shields.io/badge/version-0.26.1-informational?style=flat-square) ![type: application](https://img.shields.io/badge/type-application-informational?style=flat-square) ![app version: 2.46.0](https://img.shields.io/badge/app%20version-2.46.0-informational?style=flat-square) ![kube version: >=1.20.0-0](https://img.shields.io/badge/kube%20version->=1.20.0--0-informational?style=flat-square) [![artifact hub](https://img.shields.io/badge/artifact%20hub-dex-informational?style=flat-square)](https://artifacthub.io/packages/helm/dex/dex)
 
 OpenID Connect (OIDC) identity and OAuth 2.0 provider with pluggable connectors.
 
@@ -188,6 +188,7 @@ ingress:
 | topologySpreadConstraints | list | `[]` | [TopologySpreadConstraints](https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/) configuration. See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling) for details. |
 | strategy | object | `{}` | Deployment [strategy](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy) configuration. |
 | networkPolicy.enabled | bool | `false` | Create [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) |
+| networkPolicy.ingressRules | list | `[]` | A list of network policy ingress rules. Replaces the default rule, which allows any source to reach the Dex ports. |
 | networkPolicy.egressRules | list | `[]` | A list of network policy egress rules |
 
 ## Migrating from stable/dex (or banzaicloud-stable/dex) chart
