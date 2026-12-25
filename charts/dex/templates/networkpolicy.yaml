@@ -20,6 +20,9 @@ spec:
     matchLabels:
       {{- include "dex.selectorLabels" . | nindent 6 }}
   ingress:
+    {{- with .Values.networkPolicy.ingressRules }}
+    {{- toYaml . | nindent 4 }}
+    {{- else }}
     - ports:
         - port: http
         {{- if .Values.https.enabled }}
@@ -29,6 +32,7 @@ spec:
         - port: grpc
         {{- end }}
         - port: telemetry
+    {{- end }}
   {{- with .Values.networkPolicy.egressRules }}
   egress:
     {{- toYaml . | nindent 4 }}
