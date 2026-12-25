@@ -1,6 +1,6 @@
 # dex
 
-![version: 0.26.0](https://img.shields.io/badge/version-0.26.0-informational?style=flat-square) ![type: application](https://img.shields.io/badge/type-application-informational?style=flat-square) ![app version: 2.46.0](https://img.shields.io/badge/app%20version-2.46.0-informational?style=flat-square) ![kube version: >=1.20.0-0](https://img.shields.io/badge/kube%20version->=1.20.0--0-informational?style=flat-square) [![artifact hub](https://img.shields.io/badge/artifact%20hub-dex-informational?style=flat-square)](https://artifacthub.io/packages/helm/dex/dex)
+![version: 0.26.1](https://img.shields.io/badge/version-0.26.1-informational?style=flat-square) ![type: application](https://img.shields.io/badge/type-application-informational?style=flat-square) ![app version: 2.46.0](https://img.shields.io/badge/app%20version-2.46.0-informational?style=flat-square) ![kube version: >=1.20.0-0](https://img.shields.io/badge/kube%20version->=1.20.0--0-informational?style=flat-square) [![artifact hub](https://img.shields.io/badge/artifact%20hub-dex-informational?style=flat-square)](https://artifacthub.io/packages/helm/dex/dex)
 
 OpenID Connect (OIDC) identity and OAuth 2.0 provider with pluggable connectors.
 
@@ -163,6 +163,7 @@ ingress:
 | ingress.hosts | list | See [values.yaml](values.yaml). | Ingress host configuration. |
 | ingress.tls | list | See [values.yaml](values.yaml). | Ingress TLS configuration. |
 | httpRoute.enabled | bool | `false` | Enable Gateway API HTTPRoute. Gateway API support is in EXPERIMENTAL status. Support depends on your Gateway controller implementation. See the [Gateway API documentation](https://gateway-api.sigs.k8s.io/) for details. |
+| httpRoute.labels | object | `{}` | Labels to be added to the HTTPRoute. |
 | httpRoute.annotations | object | `{}` | Annotations to be added to the HTTPRoute. |
 | httpRoute.parentRefs | list | `[]` | References to the Gateway(s) that this HTTPRoute is attached to. See the [API reference](https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.ParentReference) for details. |
 | httpRoute.hostnames | list | `["chart-example.local"]` | Hostnames defines the hostnames for routing. See the [API reference](https://gateway-api.sigs.k8s.io/reference/spec/#gateway.networking.k8s.io/v1.Hostname) for details. |
